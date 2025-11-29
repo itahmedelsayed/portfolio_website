@@ -1,0 +1,536 @@
+/*=====================================
+  1. Global Variables & Base Styles
+=====================================*/
+:root {
+    /* الألوان المستوحاة من الصورة (الذهبي، الداكن، الفاتح) */
+    --primary-color: #e9b949; /* لون ذهبي/أصفر مميز للتأكيد */
+    --secondary-color: #333333; /* لون نص داكن (رمادي غامق) */
+    --background-dark: #1f1f1f; /* خلفية داكنة احترافية */
+    --text-light: #f0f0f0; /* لون نص فاتح */
+    --background-light: #ffffff;
+    --card-background: #2a2a2a; /* لون خلفية الكروت */
+}
+
+/* إعادة ضبط الـ CSS الأساسي */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    /* تم تعديل الخط ليتناسب مع الخط الذي تم استيراده في كودك */
+    font-family: 'Poppins', sans-serif; 
+}
+
+body {
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* لمنع أي سكرول أفقي غير مرغوب فيه */
+}
+
+/* الحاوية الأساسية لتوسيط المحتوى */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* الأزرار والتنسيقات المشتركة */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--primary-color);
+    color: var(--background-dark);
+    text-decoration: none;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--text-light);
+    border-radius: 5px;
+}
+
+/*=====================================
+  2. Header & Navigation
+=====================================*/
+.header {
+    background-color: var(--background-dark);
+    border-bottom: 1px solid var(--card-background);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.navigation ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navigation a:hover,
+.navigation a.btn-contact {
+    color: var(--primary-color);
+}
+
+/* زر التواصل في القائمة (لتنسيق مختلف) */
+.btn-contact {
+    padding: 8px 15px;
+    background-color: var(--primary-color);
+    color: var(--background-dark) !important;
+    border-radius: 5px;
+}
+
+.btn-contact:hover {
+    background-color: var(--text-light);
+}
+
+/* إخفاء زر القائمة على الشاشات الكبيرة */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/*=====================================
+  3. Hero Section
+=====================================*/
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px; /* لتجنب التداخل مع الـ Header الثابت */
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-light);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 10px 0;
+    line-height: 1.2;
+    color: var(--primary-color);
+}
+
+.hero-content h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #bdbdbd;
+    margin-bottom: 30px;
+}
+
+/* تنسيق صورة البورتريه */
+.hero-image {
+    flex-shrink: 0;
+    width: 400px; 
+    height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-box {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%; /* شكل دائري للصورة */
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 30px rgba(233, 185, 73, 0.4); /* إضاءة خفيفة */
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(10%); /* لإضفاء لمسة احترافية */
+}
+
+/* أيقونات السوشيال ميديا */
+.social-icons {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.social-icons a {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-right: 20px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--text-light);
+}
+
+/*=====================================
+  4. About & Services Sections
+=====================================*/
+.about, .services, .contact {
+    padding: 100px 0;
+}
+
+/* قسم About */
+.about-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-text {
+    flex: 1;
+    max-width: 800px;
+    text-align: center;
+}
+
+.about-text h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+    color: #bdbdbd;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill-item {
+    background-color: var(--card-background);
+    color: var(--text-light);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* قسم الخدمات */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--card-background);
+    padding: 40px 30px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.4s, box-shadow 0.4s;
+    border-bottom: 4px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-bottom-color: var(--primary-color);
+}
+
+.service-card i {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.service-card p {
+    color: #bdbdbd;
+}
+
+/*=====================================
+  5. Contact Section
+=====================================*/
+.contact-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.contact-form {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid var(--card-background);
+    border-radius: 5px;
+    background-color: var(--card-background);
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+}
+
+/*=====================================
+  6. Footer
+=====================================*/
+footer {
+    padding: 30px 0;
+    text-align: center;
+    background-color: #111111; /* خلفية أغمق للفوتير */
+    border-top: 1px solid var(--card-background);
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+}
+
+/*=====================================
+  7. Media Queries (Responsive Design)
+=====================================*/
+
+/* شاشات التابلت والشاشات الأصغر */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 50px;
+    }
+    
+    .hero-content {
+        order: 2; /* نقل النص للأسفل في شاشات الموبايل */
+        max-width: 100%;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .hero-image {
+        order: 1; /* نقل الصورة للأعلى في شاشات الموبايل */
+        margin-bottom: 40px;
+        width: 300px; 
+        height: 300px;
+    }
+
+    /* إخفاء القائمة وإظهار زر القائمة في شاشات الموبايل */
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--background-dark);
+        border-top: 1px solid var(--card-background);
+    }
+
+    .navigation.active {
+        display: block;
+    }
+
+    .navigation ul {
+        flex-direction: column;
+        padding: 20px 0;
+    }
+
+    .navigation li {
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* شاشات الموبايل */
+@media (max-width: 576px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero-image {
+        width: 250px; 
+        height: 250px;
+    }
+
+    .section-title h2 {
+        font-size: 2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr; /* عرض الخدمات في عمود واحد */
+    }
+    
+    .contact-form {
+        gap: 15px;
+    }
+}
+/*=====================================
+  2. Header & Navigation - التحديثات الجديدة للقائمة
+=====================================*/
+
+/* إخفاء الـ Checkbox الذي يتحكم في القائمة */
+.menu-toggle-checkbox {
+    display: none;
+}
+
+/* زر القائمة (الـ Label) */
+.menu-toggle-label {
+    display: none; /* يتم إخفاؤه في الشاشات الكبيرة */
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    z-index: 1001; /* تأكد أنه يظهر فوق القائمة */
+}
+
+/* تنسيق القائمة الرئيسية */
+.navigation {
+    transition: transform 0.4s ease-in-out; /* تحريك انسيابي */
+}
+
+/*=====================================
+  7. Media Queries (Responsive Design) - التعديلات الأساسية
+=====================================*/
+
+/* شاشات التابلت والشاشات الأصغر */
+@media (max-width: 992px) {
+    /* ... (باقي أكواد الميديا كويري) ... */
+
+    /* إظهار زر القائمة في شاشات الموبايل */
+    .menu-toggle-label {
+        display: block;
+    }
+
+    /* إخفاء القائمة في شاشات الموبايل افتراضياً */
+    .navigation {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 250px;
+        background-color: var(--background-dark);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.4);
+        transform: translateX(100%); /* لإخفاء القائمة خارج الشاشة */
+        padding-top: 80px;
+    }
+
+    .navigation ul {
+        flex-direction: column;
+        padding: 20px 0;
+        gap: 0;
+    }
+
+    .navigation li {
+        text-align: left;
+        padding: 15px 30px;
+        border-bottom: 1px solid var(--card-background);
+    }
+    
+    .navigation a:hover {
+        padding-left: 10px;
+    }
+
+    /* ********* هذا هو الكود السحري ********* */
+    /* عندما يتم الضغط على الـ Label (زر القائمة)، يتغير حالة الـ Checkbox.
+       نستخدم المحدد (~) للوصول للقائمة (navigation) وتحريكها للداخل (translateX(0)). */
+    .menu-toggle-checkbox:checked ~ .navigation {
+        transform: translateX(0); /* لعرض القائمة على الشاشة */
+    }
+}
